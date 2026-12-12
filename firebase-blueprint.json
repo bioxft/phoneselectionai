@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account profile and saved shipping addresses",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredCurrency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "savedAddresses": {
+          "type": "array",
+          "description": "Up to 5 saved shipping addresses"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredCurrency", "savedAddresses", "createdAt", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Phone saved to a user's wishlist",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "phoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "phoneId", "createdAt"]
+    },
+    "SearchHistoryItem": {
+      "title": "SearchHistoryItem",
+      "description": "Past AI budget recommendation search saved by a user",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "minBudget": {
+          "type": "number"
+        },
+        "maxBudget": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["all-rounder", "pro-camera", "heavy-gaming", "battery-beast", "compact-clean"]
+        },
+        "winnerPhoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "winnerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "minBudget", "maxBudget", "currency", "priority", "winnerPhoneId", "winnerName", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer e-commerce order with line items, shipping address, payment method, and tracking status",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 24
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "shippingAddress": {
+          "type": "object",
+          "description": "Delivery street, city, state, postalCode, country"
+        },
+        "items": {
+          "type": "array",
+          "description": "Order line items (1 to 10 items)"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "tax": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "promoCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["online", "cod"]
+        },
+        "paymentDetail": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Processing", "Shipped", "Delivered"]
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "userId",
+        "customerName",
+        "customerPhone",
+        "customerEmail",
+        "shippingAddress",
+        "items",
+        "subtotal",
+        "discount",
+        "tax",
+        "total",
+        "currency",
+        "promoCode",
+        "paymentMethod",
+        "paymentDetail",
+        "status",
+        "estimatedDelivery",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PhoneReview": {
+      "title": "PhoneReview",
+      "description": "Public product review submitted by a signed-in user",
+      "type": "object",
+      "properties": {
+        "phoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "rating": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "verifiedPurchase": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["phoneId", "userId", "authorName", "rating", "title", "comment", "verifiedPurchase", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-isolated user profile and saved shipping addresses"
+    },
+    "/users/{userId}/wishlist/{phoneId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User's saved/wishlisted smartphones"
+    },
+    "/users/{userId}/searches/{searchId}": {
+      "schema": { "$ref": "#/entities/SearchHistoryItem" },
+      "description": "User's past AI budget recommendation searches"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer e-commerce orders scoped to owner userId"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/PhoneReview" },
+      "description": "Verified product reviews without PII"
+    }
+  }
+}

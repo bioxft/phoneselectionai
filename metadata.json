@@ -1,0 +1,6 @@
+{
+  "name": "PhoneMatch AI",
+  "description": "AI-powered smartphone recommendation engine and modern tech e-commerce storefront.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
